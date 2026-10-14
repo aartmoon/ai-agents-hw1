@@ -1,0 +1,6 @@
+{
+  "model_requests": 30,
+  "tool_calls": 80,
+  "side_effects": 15,
+  "result_bytes": 262144
+}
