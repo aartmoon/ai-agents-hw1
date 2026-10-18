@@ -47,6 +47,7 @@ class ApiTests(unittest.TestCase):
         payload = json.loads(args.data)
         self.assertEqual(payload["model"], "example/model")
         self.assertEqual(payload["tool_choice"], "auto")
+        self.assertEqual(payload["reasoning_effort"], "none")
         self.assertNotIn("provider", payload)
         self.assertTrue(any(t["function"]["name"] == "Bash" for t in payload["tools"]))
         self.assertEqual(message["tool_calls"][0]["id"], "a")
@@ -119,10 +120,29 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(result, message)
         self.assertIsNot(result, message)
 
+    def test_final_request_omits_empty_tools_and_tool_choice(self):
+        body = io.BytesIO(json.dumps({"choices": [{
+            "finish_reason": "stop", "message": {"role": "assistant", "content": "Готово"}
+        }]}).encode())
+        with patch("urllib.request.urlopen", return_value=body) as request:
+            LMStudio().complete([{"role": "user", "content": "Верни результат"}], [])
+        payload = json.loads(request.call_args.args[0].data)
+        self.assertNotIn("tools", payload)
+        self.assertNotIn("tool_choice", payload)
+
+    @patch.dict(os.environ, {"LM_STUDIO_REASONING_EFFORT": ""}, clear=True)
+    def test_reasoning_can_use_model_default(self):
+        body = io.BytesIO(json.dumps({"choices": [{
+            "finish_reason": "stop", "message": {"role": "assistant", "content": "Готово"}
+        }]}).encode())
+        with patch("urllib.request.urlopen", return_value=body) as request:
+            LMStudio().complete([], [])
+        self.assertNotIn("reasoning_effort", json.loads(request.call_args.args[0].data))
+
     @patch.dict(os.environ, {}, clear=True)
     def test_local_defaults_and_remote_url_rejection(self):
         client = LMStudio()
-        self.assertEqual(client.model, "qwen_qwen3.5-2b")
+        self.assertEqual(client.model, "qwen/qwen3.5-9b")
         with patch.dict(os.environ, {"LM_STUDIO_BASE_URL": "https://openrouter.ai/api/v1"}):
             with self.assertRaises(ValueError):
                 LMStudio()

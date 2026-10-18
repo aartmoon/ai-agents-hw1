@@ -1,3 +1,6 @@
+import copy
+
+
 def validate(value, schema, location="arguments"):
     kind = schema.get("type")
     types = {
@@ -87,7 +90,9 @@ DEFINITIONS = {
         "parameters": object_schema({"command": STRING, "cwd": STRING}),
     },
     "submit_plan": {
-        "description": "Сохранить структурированный план для явного утверждения пользователем.",
+        "description": "Сохранить план для утверждения. Обязательные поля корня: goal, steps, risks, "
+        "assumptions, done_when. done_when находится ТОЛЬКО в корне, не внутри steps. "
+        "Каждый шаг содержит только id, description, dependencies, tools, result.",
         "parameters": PLAN,
     },
     "complete_task": {
@@ -101,13 +106,13 @@ DEFINITIONS = {
 }
 
 
-def tool_definitions(phase):
-    names = (
+def tool_definitions(phase, names=None, evidence_ids=None):
+    names = names if names is not None else (
         ["list_files", "read_file", "submit_plan"]
         if phase == "planning"
         else ["list_files", "read_file", "write_file", "delete_file", "Bash", "complete_task"]
     )
-    return [
+    definitions = [
         {
             "type": "function",
             "function": {
@@ -118,3 +123,13 @@ def tool_definitions(phase):
         }
         for name in names
     ]
+    if evidence_ids:
+        for definition in definitions:
+            function = definition["function"]
+            if function["name"] == "complete_task":
+                function["parameters"] = copy.deepcopy(function["parameters"])
+                function["parameters"]["properties"]["evidence"]["items"] = {
+                    "type": "string", "enum": evidence_ids,
+                }
+                function["description"] += " Используй evidence из complete_task_arguments в последнем сообщении."
+    return definitions

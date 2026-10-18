@@ -19,6 +19,7 @@ class ToolCall(TypedDict):
     task_id: str | None
     approved: NotRequired[bool]
     result: NotRequired[dict[str, Any]]
+    result_revision: NotRequired[int]
 
 
 class Task(TypedDict):
@@ -30,6 +31,7 @@ class Task(TypedDict):
     status: Literal["pending", "done"]
     evidence: list[str]
     actual_result: list[dict[str, Any]] | None
+    revision: NotRequired[int]
 
 
 class RunState(TypedDict):
@@ -61,3 +63,6 @@ class RunState(TypedDict):
     error: NotRequired[str]
     pending_id: NotRequired[str]
     demo: NotRequired[bool]
+    failure_guard_offset: NotRequired[int]
+    queue_task_id: NotRequired[str | None]
+    queue_task_ready: NotRequired[bool]

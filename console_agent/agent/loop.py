@@ -4,7 +4,7 @@ import json
 
 from console_agent.agent import budgets, calls, tasks
 from console_agent.agent.errors import BudgetExceeded
-from console_agent.security.schema import tool_definitions
+from console_agent.security.schema import PLAN, STEP, tool_definitions
 
 
 def run(runtime):
@@ -12,6 +12,7 @@ def run(runtime):
     if state["status"] == "model_error":
         state["status"] = "running"
         state.pop("error", None)
+        state["failure_guard_offset"] = len(state["calls"])
         runtime.save()
 
     while state["status"] == "running":
@@ -29,7 +30,8 @@ def run(runtime):
 def request_model(runtime):
     if runtime.model is None:
         raise ValueError("для следующего шага нужна модель")
-    failed = list(runtime.state["calls"].values())[-3:]
+    offset = runtime.state.get("failure_guard_offset", 0)
+    failed = list(runtime.state["calls"].values())[offset:][-3:]
     if (
         len(failed) == 3
         and len({call["fingerprint"] for call in failed}) == 1
@@ -47,7 +49,11 @@ def request_model(runtime):
 
     try:
         messages = runtime.state["messages"] + [model_context(runtime)]
-        tools = tool_definitions(runtime.state["phase"])
+        task = tasks.current_task(runtime)
+        tools = tool_definitions(
+            runtime.state["phase"], tasks.model_tools(runtime),
+            tasks.completion_evidence(runtime, task),
+        )
         message = runtime.model.complete(messages, tools)
         tool_calls = validated_calls(message)
     except Exception as error:
@@ -62,11 +68,33 @@ def model_context(runtime):
     state = runtime.state
     task = tasks.current_task(runtime)
     policy = runtime.policy
+    evidence = tasks.completion_evidence(runtime, task)
+    if state["phase"] == "planning":
+        next_action = (
+            "Прочитай исходный код И тесты, затем вызови submit_plan. В корне обязательно укажи done_when; "
+            "в шагах done_when запрещён, используй result. Для исправления с проверкой создай "
+            "три шага: read_file, write_file, Bash с последовательными зависимостями."
+        )
+    elif evidence:
+        next_action = "Вызови complete_task с complete_task_arguments. Не повторяй выполненные инструменты."
+    elif task and tasks.repair_tools(runtime, task):
+        next_action = (
+            "Проверка Bash не прошла. Прочитай код и тесты, исправь код через write_file, "
+            "тесты не меняй. После записи обязательно снова запусти разрешённый Bash. "
+            "Если доступен только Bash, исправление уже записано: проверь его сейчас."
+        )
+    elif state["tasks"] and task is None:
+        next_action = "Все задачи завершены. Верни финальный текстовый ответ без инструментов."
+    else:
+        next_action = "Выполни текущую задачу доступными инструментами."
     data = {
         "phase": state["phase"],
         "current_task": task,
         "available_evidence": tasks.available_evidence(runtime, task),
         "tasks": state["tasks"],
+        "available_tools": tasks.model_tools(runtime),
+        "complete_task_arguments": {"evidence": evidence} if evidence else None,
+        "next_action": next_action,
         "allowed_commands": policy.commands["allow"],
         "allowed_directories": [str(path.relative_to(policy.root)) for path in policy.allow],
         "denied_directories": [str(path.relative_to(policy.root)) for path in policy.deny],
@@ -74,6 +102,9 @@ def model_context(runtime):
             name: state["limits"][name] - spent for name, spent in state["spent"].items()
         },
     }
+    if state["phase"] == "planning":
+        data["plan_required_fields"] = PLAN["required"]
+        data["step_required_fields"] = STEP["required"]
     # Некоторые шаблоны локальных моделей допускают system только первым сообщением.
     return {"role": "user", "content": json.dumps(data, ensure_ascii=False)}
 
@@ -106,6 +137,9 @@ def accept_message(runtime, message, tool_calls):
     state["messages"].append(message)
     state["queue"] = tool_calls
     state["cursor"] = 0
+    task = tasks.current_task(runtime) if state["phase"] == "execution" else None
+    state["queue_task_id"] = task["id"] if task else None
+    state["queue_task_ready"] = bool(tasks.completion_evidence(runtime, task))
     if not tool_calls:
         accept_final_answer(runtime, message)
     runtime.save()

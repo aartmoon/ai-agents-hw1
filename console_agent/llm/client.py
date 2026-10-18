@@ -10,7 +10,8 @@ REQUEST_TIMEOUT_SECONDS = 300
 
 class LMStudio:
     def __init__(self):
-        self.model = os.environ.get("LM_STUDIO_MODEL", "qwen_qwen3.5-2b")
+        self.model = os.environ.get("LM_STUDIO_MODEL", "qwen/qwen3.5-9b")
+        self.reasoning_effort = os.environ.get("LM_STUDIO_REASONING_EFFORT", "none")
         self.base = os.environ.get("LM_STUDIO_BASE_URL", "http://127.0.0.1:1234/v1").rstrip("/")
         if not self.model:
             raise ValueError("задайте LM_STUDIO_MODEL")
@@ -21,11 +22,13 @@ class LMStudio:
         payload = {
             "model": self.model,
             "messages": messages,
-            "tools": tools,
-            "tool_choice": "auto",
             "temperature": 0,
             "max_tokens": 4096,
         }
+        if tools:
+            payload.update(tools=tools, tool_choice="auto")
+        if self.reasoning_effort:
+            payload["reasoning_effort"] = self.reasoning_effort
         request = urllib.request.Request(
             self.base + "/chat/completions",
             data=json.dumps(payload).encode(),

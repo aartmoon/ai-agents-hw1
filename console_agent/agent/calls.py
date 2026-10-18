@@ -99,8 +99,7 @@ def authorize(runtime, raw, call):
         needs_confirmation = runtime.policy.check(
             call["name"], call["args"], state["phase"], state["mode"]
         )
-        if state["tasks"] and state["phase"] == "execution" and not tasks.current_task(runtime):
-            raise ValueError("все задачи завершены; верни финальный ответ")
+        tasks.check_task_call(runtime, call["name"])
     except Exception as error:
         results.finish(runtime, call, {"ok": False, "error": str(error)})
         return False
@@ -120,6 +119,11 @@ def start_attempt(runtime, call):
         {"number": len(call["attempts"]) + 1, "status": "started", "reserved_bytes": capacity}
     )
     call["status"] = "started"
+    task = tasks.current_task(runtime) if runtime.state["phase"] == "execution" else None
+    if task:
+        if call["name"] in SIDE_EFFECTS:
+            task["revision"] = task.get("revision", 0) + 1
+        call["result_revision"] = task.get("revision", 0)
     runtime.save()
     return capacity
 
