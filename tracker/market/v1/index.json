@@ -1,0 +1,11 @@
+{
+  "skills": [
+    {
+      "name": "open-tasks",
+      "version": "1.0.0",
+      "description": "Use for exporting open assignment IDs as a JSON array, including conditional exports from a tracker or archive that may be unavailable. Markdown deadline reports or date filtering use a different skill.",
+      "path": "open-tasks/SKILL.md",
+      "revision": "784689e0ff0a4377ebd7cd676c41def60ecf8ae0af86e4b85b8196d354ca8dce"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Учебный трекер · Агент</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <header class="brand"><span class="brand-mark">≋</span><div>Учебный трекер<small>Локальный агент</small></div></header>
+    <button id="new-session" class="primary">＋ Новый диалог</button>
+    <div class="caption">Сессии</div>
+    <nav id="sessions" aria-label="Сохранённые сессии"></nav>
+    <nav class="secondary-nav" aria-label="Рабочие разделы">
+      <button data-view="dialog">Диалог</button>
+      <button data-view="settings">Настройки</button>
+      <button data-view="market">Маркет</button>
+      <button data-view="evaluation">Eval</button>
+    </nav>
+  </aside>
+  <main>
+    <header class="topbar">
+      <div><div class="caption" id="section-label">Рабочая область</div><h1 id="title">Диалог</h1></div>
+      <span id="job-status" role="status"></span>
+    </header>
+    <div id="notice" role="alert" hidden></div>
+    <div id="dialog" class="view dialogue">
+      <section class="conversation" aria-label="Диалог">
+        <div id="history"></div>
+        <div id="pending"></div>
+        <form id="composer">
+          <label for="message" class="sr-only">Сообщение</label>
+          <textarea id="message" rows="3" placeholder="Что нужно сделать в учебном трекере?" required></textarea>
+          <div class="compose-actions"><span id="mode"></span><button type="submit" class="primary">Отправить ↑</button></div>
+        </form>
+      </section>
+      <aside class="inspector" aria-label="Журнал и статистика">
+        <div class="tabs">
+          <button data-inspector="events" class="selected">События</button>
+          <button data-inspector="statistics">Расход</button>
+          <button data-inspector="doctor">Доктор</button>
+        </div>
+        <div id="inspection"></div>
+      </aside>
+    </div>
+    <section id="settings" class="view panel" hidden></section>
+    <section id="market" class="view panel" hidden></section>
+    <section id="evaluation" class="view panel" hidden></section>
+  </main>
+</body>
+</html>

@@ -1,40 +1,18 @@
 import copy
 
+from jsonschema import ValidationError, validate as validate_json
+from jsonschema.exceptions import SchemaError
+from referencing import Registry
+from referencing.exceptions import Unresolvable
+
 
 def validate(value, schema, location="arguments"):
-    kind = schema.get("type")
-    types = {
-        "object": dict,
-        "array": list,
-        "string": str,
-        "integer": int,
-        "number": (int, float),
-        "boolean": bool,
-    }
-    if kind:
-        wrong_type = not isinstance(value, types[kind])
-        boolean_as_number = kind in ("integer", "number") and isinstance(value, bool)
-        if wrong_type or boolean_as_number:
-            raise ValueError(f"{location}: ожидался тип {kind}")
-    if "enum" in schema and value not in schema["enum"]:
-        raise ValueError(f"{location}: недопустимое значение")
-    if kind == "object":
-        properties = schema.get("properties", {})
-        for key in schema.get("required", []):
-            if key not in value:
-                raise ValueError(f"{location}: отсутствует {key}")
-        if schema.get("additionalProperties") is False and set(value) - set(properties):
-            raise ValueError(f"{location}: неизвестные поля {set(value) - set(properties)}")
-        for key, item in value.items():
-            if key in properties:
-                validate(item, properties[key], f"{location}.{key}")
-    if kind == "array":
-        if len(value) < schema.get("minItems", 0):
-            raise ValueError(f"{location}: слишком мало элементов")
-        for index, item in enumerate(value):
-            validate(item, schema["items"], f"{location}[{index}]")
-    if kind == "string" and len(value) < schema.get("minLength", 0):
-        raise ValueError(f"{location}: пустая строка")
+    try:
+        validate_json(value, schema, registry=Registry())
+    except ValidationError as error:
+        raise ValueError(f"{location}{error.json_path[1:]}: {error.message}") from None
+    except (SchemaError, Unresolvable):
+        raise ValueError(f"{location}: некорректная JSON Schema инструмента") from None
 
 
 def object_schema(properties, required=None):

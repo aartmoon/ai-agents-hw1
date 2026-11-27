@@ -4,7 +4,8 @@ import json
 
 from console_agent.agent import budgets, calls, tasks
 from console_agent.agent.errors import BudgetExceeded
-from console_agent.security.schema import PLAN, STEP, tool_definitions
+from console_agent.security.schema import DEFINITIONS, PLAN, STEP, tool_definitions
+from console_agent.studio.routing import selected_call, selection_messages
 
 
 def run(runtime):
@@ -48,28 +49,65 @@ def request_model(runtime):
     runtime.save()
 
     try:
-        messages = runtime.state["messages"] + [model_context(runtime)]
+        messages = runtime.state["messages"]
+        context = model_context(runtime)
+        if context:
+            messages = messages + [context]
         task = tasks.current_task(runtime)
         tools = tool_definitions(
-            runtime.state["phase"], tasks.model_tools(runtime),
+            runtime.state["phase"],
+            [name for name in tasks.model_tools(runtime) if name in DEFINITIONS],
             tasks.completion_evidence(runtime, task),
         )
-        message = runtime.model.complete(messages, tools)
+        if runtime.extensions:
+            for name, spec in runtime.extensions.definitions().items():
+                tools.append({"type": "function", "function": {
+                    "name": name, "description": spec["description"],
+                    "parameters": spec["parameters"],
+                }})
+        routing = runtime.state.get("profile") == "tracker" and (
+            runtime.state["spent"]["model_requests"] == 1
+            and runtime.extensions and runtime.extensions.skills
+        )
+        if routing:
+            messages = selection_messages(runtime.extensions.skills, runtime.state["query"])
+            tools = []
+        request = f"{runtime.state['run_id']}:{runtime.state['spent']['model_requests']}"
+        runtime.emit("model_request", request=request, stage="skill_routing" if routing else "task")
+        try:
+            message = runtime.model.complete(messages, tools)
+        finally:
+            usage = getattr(runtime.model, "last_usage", {})
+            runtime.emit("model_usage", request=request, input_tokens=usage.get("prompt_tokens"),
+                         output_tokens=usage.get("completion_tokens"))
         tool_calls = validated_calls(message)
     except Exception as error:
         runtime.state["status"] = "model_error"
         runtime.state["error"] = str(error)
         runtime.save()
         return
-    accept_message(runtime, message, tool_calls)
+    if routing:
+        message = selected_call(runtime, message)
+        tool_calls = message["tool_calls"] if message else []
+    if message:
+        accept_message(runtime, message, tool_calls)
 
 
 def model_context(runtime):
     state = runtime.state
+    if state.get("profile") == "tracker" and state["phase"] == "execution" and not state["tasks"]:
+        return None
     task = tasks.current_task(runtime)
     policy = runtime.policy
     evidence = tasks.completion_evidence(runtime, task)
-    if state["phase"] == "planning":
+    if state["phase"] == "planning" and state.get("profile") == "tracker":
+        available = ["list_files", "read_file", "write_file"]
+        if runtime.extensions:
+            available.extend(runtime.extensions.mcp.tools)
+            if runtime.extensions.skills:
+                available.append("load_skill")
+        next_action = f"Submit a plan using only relevant execution tools from {available}."
+    elif state["phase"] == "planning":
         next_action = (
             "Прочитай исходный код И тесты, затем вызови submit_plan. В корне обязательно укажи done_when; "
             "в шагах done_when запрещён, используй result. Для исправления с проверкой создай "
@@ -126,7 +164,9 @@ def validated_calls(message):
 
 def accept_message(runtime, message, tool_calls):
     state = runtime.state
-    side_effect_count = calls.count_side_effects(state["calls"], tool_calls)
+    side_effect_count = calls.count_side_effects(
+        state["calls"], tool_calls, lambda name: calls.effect(runtime, name)
+    )
     if state["spent"]["side_effects"] + side_effect_count > state["limits"]["side_effects"]:
         raise BudgetExceeded("пачка не помещается в side_effects")
     remaining_bytes = state["limits"]["result_bytes"] - state["spent"]["result_bytes"]

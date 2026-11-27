@@ -1,0 +1,18 @@
+{
+  "skills": [
+    {
+      "name": "open-tasks",
+      "version": "2.0.0",
+      "description": "Use for exporting open assignment IDs as a JSON array, including conditional exports from a tracker or archive that may be unavailable. Markdown deadline reports or date filtering use a different skill.",
+      "path": "open-tasks/SKILL.md",
+      "revision": "5cd3f789edb14a58b8b0a54df92f463596ccca195a5d58df673cfb004953d9df"
+    },
+    {
+      "name": "study-checklist",
+      "version": "1.0.0",
+      "description": "Use to make a personal revision checklist from a list of study topics.",
+      "path": "study-checklist/SKILL.md",
+      "revision": "d011c7ff482632d39afefeff2f87a6e9354c07b76539b60da3f12e13ced0feed"
+    }
+  ]
+}

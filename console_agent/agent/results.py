@@ -19,6 +19,7 @@ def finish(runtime, call, result, reserved=0, keep_reserved=False):
         budgets.charge(runtime, result_bytes=size)
     call["status"] = "completed"
     call["result"] = result
+    runtime.emit("tool_result", call_id=call["id"], name=call["name"], result=result)
     deliver(runtime, call["id"], result, charged=True)
 
 

@@ -1,0 +1,12 @@
+{
+  "workspace": "workspace",
+  "policy": "policy.json",
+  "mode": "safe",
+  "plan": false,
+  "model": "",
+  "limits": {"model_requests": 12, "tool_calls": 24, "side_effects": 5, "result_bytes": 65536},
+  "skill_roots": ["skills"],
+  "disabled_skills": [],
+  "servers": {"tracker": {"argv": ["@filesystem"], "enabled": true, "timeout": 5}},
+  "markets": {"course": {"index": "market/v1/index.json", "watch": true, "auto_update": false}}
+}

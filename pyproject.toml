@@ -7,10 +7,16 @@ name = "homework-console-agent"
 version = "1.0.0"
 description = "Local LM Studio console agent with policy, recovery, budgets and tasks"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = ["mcp==1.30.0", "jsonschema>=4.26,<5", "referencing>=0.28.4,<1", "PyYAML>=6.0.2,<7"]
 
 [project.scripts]
 hw-agent = "console_agent.cli.main:main"
 
 [tool.setuptools.packages.find]
 include = ["console_agent*"]
+
+[tool.setuptools.package-data]
+"console_agent.web_ui" = ["static/*"]
+"console_agent.evaluation" = ["fixtures/*.json"]
+
+"console_agent.mcp" = ["data/*.json"]

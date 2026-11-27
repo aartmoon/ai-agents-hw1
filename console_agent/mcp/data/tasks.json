@@ -1,0 +1,5 @@
+[
+  {"id": "T11", "course": "Algorithms", "status": "open", "due": "2026-11-26"},
+  {"id": "T12", "course": "Networks", "status": "done", "due": "2026-11-24"},
+  {"id": "T13", "course": "Databases", "status": "open", "due": "2026-12-01"}
+]

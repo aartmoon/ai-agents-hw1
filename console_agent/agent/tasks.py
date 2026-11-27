@@ -35,7 +35,11 @@ def submit_plan(runtime, args):
     for step in steps:
         if not set(step["dependencies"]) <= preceding_ids:
             raise ValueError("зависимости должны ссылаться на предыдущие шаги; циклы запрещены")
-        if not step["tools"] or not set(step["tools"]) <= WORKSPACE_TOOLS:
+        extensions = runtime.extensions
+        available = WORKSPACE_TOOLS | ({"load_skill"} if extensions and extensions.skills else set())
+        if extensions:
+            available |= extensions.mcp.tools.keys()
+        if not step["tools"] or not set(step["tools"]) <= available:
             raise ValueError("задача требует реальные инструменты")
         preceding_ids.add(step["id"])
         step.update(status="pending", evidence=[], actual_result=None)
@@ -103,7 +107,7 @@ def model_tools(runtime) -> list[str]:
     if state["phase"] == "planning":
         return ["list_files", "read_file", "submit_plan"]
     if not state["tasks"]:
-        return sorted(WORKSPACE_TOOLS)
+        return sorted(WORKSPACE_TOOLS if state.get("profile") != "tracker" else {"list_files", "read_file", "write_file"})
     task = current_task(runtime)
     if task is None:
         return []

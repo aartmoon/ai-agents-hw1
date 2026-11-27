@@ -1,0 +1,16 @@
+{
+  "directories": {"allow": ["."], "deny": ["private", ".git"]},
+  "commands": {"allow": [], "deny": []},
+  "disabled_tools": ["delete_file", "Bash"],
+  "protected_files": ["tasks.json", "request.json"],
+  "private_files": [".env", ".env.*"],
+  "extensions": ["load_skill", "search_market", "install_skill"],
+  "mcp": {
+    "tracker": {
+      "argv": ["@filesystem"],
+      "allow": ["read_text_file"],
+      "deny": [],
+      "read_only": ["read_text_file"]
+    }
+  }
+}

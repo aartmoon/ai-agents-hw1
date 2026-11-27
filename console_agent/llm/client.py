@@ -3,27 +3,34 @@ import json
 import os
 import urllib.error
 import urllib.request
+from urllib.parse import urlsplit
 
 MAX_RESPONSE_BYTES = 2_000_000
 REQUEST_TIMEOUT_SECONDS = 300
 
 
 class LMStudio:
-    def __init__(self):
-        self.model = os.environ.get("LM_STUDIO_MODEL", "qwen/qwen3.5-9b")
+    max_output_tokens = 4096
+    def __init__(self, model=None):
+        self.last_usage = {}
+        self.model = model or os.environ.get("LM_STUDIO_MODEL", "qwen/qwen3.5-9b")
         self.reasoning_effort = os.environ.get("LM_STUDIO_REASONING_EFFORT", "none")
         self.base = os.environ.get("LM_STUDIO_BASE_URL", "http://127.0.0.1:1234/v1").rstrip("/")
         if not self.model:
             raise ValueError("задайте LM_STUDIO_MODEL")
-        if not self.base.startswith(("http://127.0.0.1:", "http://localhost:")):
-            raise ValueError("LM_STUDIO_BASE_URL должен указывать на локальный сервер")
+        address = urlsplit(self.base)
+        if (address.scheme != "http" or address.hostname not in ("127.0.0.1", "localhost")
+                or not address.port or address.username is not None
+                or address.query or address.fragment):
+            raise ValueError("LM_STUDIO_BASE_URL должен указывать на локальный сервер без учётных данных")
 
     def complete(self, messages, tools):
+        self.last_usage = {}
         payload = {
             "model": self.model,
             "messages": messages,
             "temperature": 0,
-            "max_tokens": 4096,
+            "max_tokens": self.max_output_tokens,
         }
         if tools:
             payload.update(tools=tools, tool_choice="auto")
@@ -54,7 +61,13 @@ class LMStudio:
             ) from None
         except (ValueError, UnicodeError):
             raise RuntimeError("LM Studio вернул некорректный JSON") from None
-        return self.validate_response(data)
+        usage = data.get("usage") if isinstance(data, dict) else None
+        if isinstance(usage, dict):
+            self.last_usage = {k: usage[k] for k in ("prompt_tokens", "completion_tokens")
+                               if type(usage.get(k)) is int and usage[k] >= 0}
+        message = self.validate_response(data)
+        return {key: value for key, value in message.items()
+                if key in ("role", "content", "tool_calls")}
 
     @staticmethod
     def validate_response(data):

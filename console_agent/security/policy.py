@@ -64,6 +64,8 @@ class Policy:
             raise ValueError("директория не разрешена policy")
         if path == self.filename:
             raise ValueError("изменение policy запрещено")
+        if any(path.match(pattern) for pattern in self.data.get("private_files", [])):
+            raise ValueError("этот файл закрыт policy")
         if write and any(path.match(pattern) for pattern in self.data.get("protected_files", [])):
             raise ValueError("этот файл защищён от изменений")
         return path
@@ -76,7 +78,7 @@ class Policy:
     def check(self, name, args, phase, mode) -> bool:
         """Проверить вызов; вернуть True, если требуется подтверждение"""
         self.reload()
-        if name not in DEFINITIONS:
+        if name not in DEFINITIONS or name in self.data.get("disabled_tools", []):
             raise ValueError("неизвестный инструмент")
         validate(args, DEFINITIONS[name]["parameters"])
         self.check_mode(mode)

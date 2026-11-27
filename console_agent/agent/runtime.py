@@ -15,6 +15,8 @@ class Runtime:
         self.model = model
         self.executor = Executor(policy)
         self.fault = fault
+        self.journal = None
+        self.extensions = None
         self._state: RunState | None = None
 
     @property
@@ -26,6 +28,10 @@ class Runtime:
     @state.setter
     def state(self, value: RunState) -> None:
         self._state = value
+
+    def emit(self, kind, **data):
+        if self.journal:
+            self.journal.emit(kind, **data)
 
     def save(self):
         self.store.save(self.state)
@@ -87,13 +93,18 @@ class Runtime:
         return tasks.checklist(self)
 
     def run(self):
-        return loop.run(self)
+        status = loop.run(self)
+        self.emit("run_status", status=status, error=self.state.get("error"),
+                  answer=self.state.get("final"), spent=self.state["spent"])
+        return status
 
     def decide(self, approve, reason=""):
         decisions.decide(self, approve, reason)
+        self.emit("decision", approved=approve, reason=reason)
 
     def uncertainty(self):
         return decisions.uncertainty(self)
 
     def recover(self, choice):
         decisions.recover(self, choice)
+        self.emit("recovery", choice=choice)

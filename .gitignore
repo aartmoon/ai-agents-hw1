@@ -1,8 +1,37 @@
 .env
+.env.*
+!.env.example
 .venv/
 .runs/
 __pycache__/
-*.pyc
+*.py[cod]
 .demo-workspaces/
 .idea/
 .ruff_cache/
+.studio/
+*.jsonl
+.*.mcp.lock
+
+# Generated tracker workspace files
+/tracker/workspace/*.md
+/tracker/workspace/open.json
+
+# Local tracker reports, run logs, and demo artifacts
+/tracker/evidence/*
+!/tracker/evidence/README.md
+
+# macOS
+.DS_Store
+
+# Python test and coverage artifacts
+.pytest_cache/
+.coverage
+.coverage.*
+/htmlcov/
+
+# Python packaging artifacts
+/build/
+/dist/
+*.egg-info/
+
+node_modules/

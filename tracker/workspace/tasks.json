@@ -1,0 +1,6 @@
+[
+  {"id":"L31","course":"Networks","status":"open","due":"2026-11-27"},
+  {"id":"L32","course":"Algorithms","status":"open","due":"2026-11-25"},
+  {"id":"L33","course":"Physics","status":"done","due":"2026-11-24"},
+  {"id":"L34","course":"Databases","status":"open","due":"2026-12-04"}
+]
