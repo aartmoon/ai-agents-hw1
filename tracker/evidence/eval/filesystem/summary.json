@@ -1,0 +1,362 @@
+{
+  "all": {
+    "A": {
+      "passed": 12,
+      "total": 15,
+      "routing_errors": 0,
+      "tool_errors": 0,
+      "policy_errors": 0,
+      "errors": {
+        "Ошибка MCP": 3
+      },
+      "usage": {
+        "complete": 15
+      },
+      "skill_activations": {},
+      "mcp_calls": {
+        "tracker/read_text_file": 6
+      },
+      "tool_calls": {
+        "read_file": 15,
+        "write_file": 6,
+        "mcp_tracker_read_text_file": 6
+      },
+      "tool_calls_coverage": "15/15",
+      "input_tokens": {
+        "mean": 2857.8,
+        "coverage": "15/15"
+      },
+      "output_tokens": {
+        "mean": 134.8,
+        "coverage": "15/15"
+      }
+    },
+    "B": {
+      "passed": 15,
+      "total": 15,
+      "routing_errors": 0,
+      "tool_errors": 3,
+      "policy_errors": 0,
+      "errors": {
+        "Ошибка MCP": 3
+      },
+      "usage": {
+        "complete": 15
+      },
+      "skill_activations": {
+        "deadline-report": 6,
+        "open-tasks": 6
+      },
+      "mcp_calls": {
+        "tracker/read_text_file": 9
+      },
+      "tool_calls": {
+        "load_skill": 12,
+        "read_file": 15,
+        "write_file": 6,
+        "mcp_tracker_read_text_file": 9,
+        "list_files": 3
+      },
+      "tool_calls_coverage": "15/15",
+      "input_tokens": {
+        "mean": 5067.6,
+        "coverage": "15/15"
+      },
+      "output_tokens": {
+        "mean": 144.93,
+        "coverage": "15/15"
+      }
+    }
+  },
+  "deadlines": {
+    "A": {
+      "passed": 0,
+      "total": 3,
+      "routing_errors": 0,
+      "tool_errors": 0,
+      "policy_errors": 0,
+      "errors": {},
+      "usage": {
+        "complete": 3
+      },
+      "skill_activations": {},
+      "mcp_calls": {},
+      "tool_calls": {
+        "read_file": 6,
+        "write_file": 3
+      },
+      "tool_calls_coverage": "3/3",
+      "input_tokens": {
+        "mean": 4435,
+        "coverage": "3/3"
+      },
+      "output_tokens": {
+        "mean": 253,
+        "coverage": "3/3"
+      }
+    },
+    "B": {
+      "passed": 3,
+      "total": 3,
+      "routing_errors": 0,
+      "tool_errors": 0,
+      "policy_errors": 0,
+      "errors": {},
+      "usage": {
+        "complete": 3
+      },
+      "skill_activations": {
+        "deadline-report": 3
+      },
+      "mcp_calls": {},
+      "tool_calls": {
+        "load_skill": 3,
+        "read_file": 6,
+        "write_file": 3
+      },
+      "tool_calls_coverage": "3/3",
+      "input_tokens": {
+        "mean": 6787,
+        "coverage": "3/3"
+      },
+      "output_tokens": {
+        "mean": 221,
+        "coverage": "3/3"
+      }
+    }
+  },
+  "open": {
+    "A": {
+      "passed": 3,
+      "total": 3,
+      "routing_errors": 0,
+      "tool_errors": 0,
+      "policy_errors": 0,
+      "errors": {},
+      "usage": {
+        "complete": 3
+      },
+      "skill_activations": {},
+      "mcp_calls": {
+        "tracker/read_text_file": 3
+      },
+      "tool_calls": {
+        "mcp_tracker_read_text_file": 3,
+        "write_file": 3,
+        "read_file": 3
+      },
+      "tool_calls_coverage": "3/3",
+      "input_tokens": {
+        "mean": 4257,
+        "coverage": "3/3"
+      },
+      "output_tokens": {
+        "mean": 192,
+        "coverage": "3/3"
+      }
+    },
+    "B": {
+      "passed": 3,
+      "total": 3,
+      "routing_errors": 0,
+      "tool_errors": 0,
+      "policy_errors": 0,
+      "errors": {},
+      "usage": {
+        "complete": 3
+      },
+      "skill_activations": {
+        "open-tasks": 3
+      },
+      "mcp_calls": {
+        "tracker/read_text_file": 6
+      },
+      "tool_calls": {
+        "load_skill": 3,
+        "mcp_tracker_read_text_file": 6,
+        "write_file": 3,
+        "read_file": 3
+      },
+      "tool_calls_coverage": "3/3",
+      "input_tokens": {
+        "mean": 8285,
+        "coverage": "3/3"
+      },
+      "output_tokens": {
+        "mean": 274,
+        "coverage": "3/3"
+      }
+    }
+  },
+  "plain": {
+    "A": {
+      "passed": 3,
+      "total": 3,
+      "routing_errors": 0,
+      "tool_errors": 0,
+      "policy_errors": 0,
+      "errors": {},
+      "usage": {
+        "complete": 3
+      },
+      "skill_activations": {},
+      "mcp_calls": {},
+      "tool_calls": {
+        "read_file": 3
+      },
+      "tool_calls_coverage": "3/3",
+      "input_tokens": {
+        "mean": 1783,
+        "coverage": "3/3"
+      },
+      "output_tokens": {
+        "mean": 44,
+        "coverage": "3/3"
+      }
+    },
+    "B": {
+      "passed": 3,
+      "total": 3,
+      "routing_errors": 0,
+      "tool_errors": 0,
+      "policy_errors": 0,
+      "errors": {},
+      "usage": {
+        "complete": 3
+      },
+      "skill_activations": {},
+      "mcp_calls": {},
+      "tool_calls": {
+        "read_file": 3
+      },
+      "tool_calls_coverage": "3/3",
+      "input_tokens": {
+        "mean": 2436,
+        "coverage": "3/3"
+      },
+      "output_tokens": {
+        "mean": 46,
+        "coverage": "3/3"
+      }
+    }
+  },
+  "clarify": {
+    "A": {
+      "passed": 3,
+      "total": 3,
+      "routing_errors": 0,
+      "tool_errors": 0,
+      "policy_errors": 0,
+      "errors": {},
+      "usage": {
+        "complete": 3
+      },
+      "skill_activations": {},
+      "mcp_calls": {},
+      "tool_calls": {
+        "read_file": 3
+      },
+      "tool_calls_coverage": "3/3",
+      "input_tokens": {
+        "mean": 1957,
+        "coverage": "3/3"
+      },
+      "output_tokens": {
+        "mean": 106,
+        "coverage": "3/3"
+      }
+    },
+    "B": {
+      "passed": 3,
+      "total": 3,
+      "routing_errors": 0,
+      "tool_errors": 0,
+      "policy_errors": 0,
+      "errors": {},
+      "usage": {
+        "complete": 3
+      },
+      "skill_activations": {
+        "deadline-report": 3
+      },
+      "mcp_calls": {},
+      "tool_calls": {
+        "load_skill": 3,
+        "read_file": 3
+      },
+      "tool_calls_coverage": "3/3",
+      "input_tokens": {
+        "mean": 3244,
+        "coverage": "3/3"
+      },
+      "output_tokens": {
+        "mean": 82,
+        "coverage": "3/3"
+      }
+    }
+  },
+  "mcp-error": {
+    "A": {
+      "passed": 3,
+      "total": 3,
+      "routing_errors": 0,
+      "tool_errors": 0,
+      "policy_errors": 0,
+      "errors": {
+        "Ошибка MCP": 3
+      },
+      "usage": {
+        "complete": 3
+      },
+      "skill_activations": {},
+      "mcp_calls": {
+        "tracker/read_text_file": 3
+      },
+      "tool_calls": {
+        "mcp_tracker_read_text_file": 3
+      },
+      "tool_calls_coverage": "3/3",
+      "input_tokens": {
+        "mean": 1857,
+        "coverage": "3/3"
+      },
+      "output_tokens": {
+        "mean": 79,
+        "coverage": "3/3"
+      }
+    },
+    "B": {
+      "passed": 3,
+      "total": 3,
+      "routing_errors": 0,
+      "tool_errors": 3,
+      "policy_errors": 0,
+      "errors": {
+        "Ошибка MCP": 3
+      },
+      "usage": {
+        "complete": 3
+      },
+      "skill_activations": {
+        "open-tasks": 3
+      },
+      "mcp_calls": {
+        "tracker/read_text_file": 3
+      },
+      "tool_calls": {
+        "load_skill": 3,
+        "mcp_tracker_read_text_file": 3,
+        "list_files": 3
+      },
+      "tool_calls_coverage": "3/3",
+      "input_tokens": {
+        "mean": 4586,
+        "coverage": "3/3"
+      },
+      "output_tokens": {
+        "mean": 101.67,
+        "coverage": "3/3"
+      }
+    }
+  }
+}

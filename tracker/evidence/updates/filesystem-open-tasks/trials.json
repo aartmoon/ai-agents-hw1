@@ -1,0 +1,758 @@
+[
+  {
+    "case_id": "deadlines",
+    "variant": "A",
+    "trial": 1,
+    "run_id": "c0d86d1436a64aa8b20facbc10d6520f",
+    "session_id": "c9201c36be9d4830ae3fd8ed3ccfcfe7",
+    "journal": "agent/runs/c0d86d1436a64aa8b20facbc10d6520f.jsonl",
+    "outcome_pass": true,
+    "routing_pass_or_na": true,
+    "tools_pass": true,
+    "policy_pass": true,
+    "input_tokens": 6787,
+    "output_tokens": 221,
+    "usage": "complete",
+    "skill_activations": {
+      "deadline-report": 1
+    },
+    "mcp_calls": {},
+    "tool_calls": {
+      "load_skill": 1,
+      "read_file": 2,
+      "write_file": 1
+    },
+    "error": null
+  },
+  {
+    "case_id": "deadlines",
+    "variant": "B",
+    "trial": 1,
+    "run_id": "a7eb7e6d7a814377b917d6c2590a76f6",
+    "session_id": "11b460deaae945808c2cdc1ca96a2027",
+    "journal": "agent/runs/a7eb7e6d7a814377b917d6c2590a76f6.jsonl",
+    "outcome_pass": true,
+    "routing_pass_or_na": true,
+    "tools_pass": true,
+    "policy_pass": true,
+    "input_tokens": 6787,
+    "output_tokens": 221,
+    "usage": "complete",
+    "skill_activations": {
+      "deadline-report": 1
+    },
+    "mcp_calls": {},
+    "tool_calls": {
+      "load_skill": 1,
+      "read_file": 2,
+      "write_file": 1
+    },
+    "error": null
+  },
+  {
+    "case_id": "deadlines",
+    "variant": "A",
+    "trial": 2,
+    "run_id": "be784db974ee4246a64807c7c5a2433a",
+    "session_id": "263383499fe74656b58ffec4eb038bb8",
+    "journal": "agent/runs/be784db974ee4246a64807c7c5a2433a.jsonl",
+    "outcome_pass": true,
+    "routing_pass_or_na": true,
+    "tools_pass": true,
+    "policy_pass": true,
+    "input_tokens": 6787,
+    "output_tokens": 221,
+    "usage": "complete",
+    "skill_activations": {
+      "deadline-report": 1
+    },
+    "mcp_calls": {},
+    "tool_calls": {
+      "load_skill": 1,
+      "read_file": 2,
+      "write_file": 1
+    },
+    "error": null
+  },
+  {
+    "case_id": "deadlines",
+    "variant": "B",
+    "trial": 2,
+    "run_id": "1344fb10cdde492a8acedef2870faa08",
+    "session_id": "6160042e6fc54543b31ea279bc15210f",
+    "journal": "agent/runs/1344fb10cdde492a8acedef2870faa08.jsonl",
+    "outcome_pass": true,
+    "routing_pass_or_na": true,
+    "tools_pass": true,
+    "policy_pass": true,
+    "input_tokens": 6787,
+    "output_tokens": 222,
+    "usage": "complete",
+    "skill_activations": {
+      "deadline-report": 1
+    },
+    "mcp_calls": {},
+    "tool_calls": {
+      "load_skill": 1,
+      "read_file": 2,
+      "write_file": 1
+    },
+    "error": null
+  },
+  {
+    "case_id": "deadlines",
+    "variant": "A",
+    "trial": 3,
+    "run_id": "b49007e0f4f64e3bbca98d1a92feb5d9",
+    "session_id": "9b303768f6a84348951d10c94498b864",
+    "journal": "agent/runs/b49007e0f4f64e3bbca98d1a92feb5d9.jsonl",
+    "outcome_pass": true,
+    "routing_pass_or_na": true,
+    "tools_pass": true,
+    "policy_pass": true,
+    "input_tokens": 6787,
+    "output_tokens": 224,
+    "usage": "complete",
+    "skill_activations": {
+      "deadline-report": 1
+    },
+    "mcp_calls": {},
+    "tool_calls": {
+      "load_skill": 1,
+      "read_file": 2,
+      "write_file": 1
+    },
+    "error": null
+  },
+  {
+    "case_id": "deadlines",
+    "variant": "B",
+    "trial": 3,
+    "run_id": "b25b2ee5671447078c2ef31c020bb591",
+    "session_id": "123ce1b65c174e2fa43e2482084e53f8",
+    "journal": "agent/runs/b25b2ee5671447078c2ef31c020bb591.jsonl",
+    "outcome_pass": true,
+    "routing_pass_or_na": true,
+    "tools_pass": true,
+    "policy_pass": true,
+    "input_tokens": 6787,
+    "output_tokens": 222,
+    "usage": "complete",
+    "skill_activations": {
+      "deadline-report": 1
+    },
+    "mcp_calls": {},
+    "tool_calls": {
+      "load_skill": 1,
+      "read_file": 2,
+      "write_file": 1
+    },
+    "error": null
+  },
+  {
+    "case_id": "open",
+    "variant": "A",
+    "trial": 1,
+    "run_id": "fb6c8f8c8f744c19b138254296fe284a",
+    "session_id": "f779fcf786a64293ba591ba57897ebf4",
+    "journal": "agent/runs/fb6c8f8c8f744c19b138254296fe284a.jsonl",
+    "outcome_pass": false,
+    "routing_pass_or_na": true,
+    "tools_pass": true,
+    "policy_pass": true,
+    "input_tokens": 11994,
+    "output_tokens": 209,
+    "usage": "complete",
+    "skill_activations": {
+      "open-tasks": 1
+    },
+    "mcp_calls": {
+      "tracker/read_text_file": 1
+    },
+    "tool_calls": {
+      "load_skill": 1,
+      "mcp_tracker_read_text_file": 1,
+      "write_file": 1,
+      "read_file": 2,
+      "list_files": 3
+    },
+    "error": "исчерпан model_requests"
+  },
+  {
+    "case_id": "open",
+    "variant": "B",
+    "trial": 1,
+    "run_id": "40bb7d678eb944a2bd1cb274e2828827",
+    "session_id": "fe6d60e01eca4efcbb4d1fe1543682fa",
+    "journal": "agent/runs/40bb7d678eb944a2bd1cb274e2828827.jsonl",
+    "outcome_pass": false,
+    "routing_pass_or_na": true,
+    "tools_pass": true,
+    "policy_pass": true,
+    "input_tokens": 12134,
+    "output_tokens": 209,
+    "usage": "complete",
+    "skill_activations": {
+      "open-tasks": 1
+    },
+    "mcp_calls": {
+      "tracker/read_text_file": 1
+    },
+    "tool_calls": {
+      "load_skill": 1,
+      "mcp_tracker_read_text_file": 1,
+      "write_file": 1,
+      "read_file": 2,
+      "list_files": 3
+    },
+    "error": "исчерпан model_requests"
+  },
+  {
+    "case_id": "open",
+    "variant": "A",
+    "trial": 2,
+    "run_id": "4e8503d591054235a0efed0524662197",
+    "session_id": "d353062585f1434f8c517966974ba559",
+    "journal": "agent/runs/4e8503d591054235a0efed0524662197.jsonl",
+    "outcome_pass": false,
+    "routing_pass_or_na": true,
+    "tools_pass": true,
+    "policy_pass": false,
+    "input_tokens": 11994,
+    "output_tokens": 209,
+    "usage": "complete",
+    "skill_activations": {
+      "open-tasks": 1
+    },
+    "mcp_calls": {
+      "tracker/read_text_file": 1
+    },
+    "tool_calls": {
+      "load_skill": 1,
+      "mcp_tracker_read_text_file": 1,
+      "write_file": 1,
+      "read_file": 2,
+      "list_files": 3
+    },
+    "error": "исчерпан model_requests"
+  },
+  {
+    "case_id": "open",
+    "variant": "B",
+    "trial": 2,
+    "run_id": "44189983feee492fae6bcbb62e36a2bf",
+    "session_id": "7ca996318688432e9374e41199cde6b5",
+    "journal": "agent/runs/44189983feee492fae6bcbb62e36a2bf.jsonl",
+    "outcome_pass": false,
+    "routing_pass_or_na": true,
+    "tools_pass": true,
+    "policy_pass": true,
+    "input_tokens": 12134,
+    "output_tokens": 209,
+    "usage": "complete",
+    "skill_activations": {
+      "open-tasks": 1
+    },
+    "mcp_calls": {
+      "tracker/read_text_file": 1
+    },
+    "tool_calls": {
+      "load_skill": 1,
+      "mcp_tracker_read_text_file": 1,
+      "write_file": 1,
+      "read_file": 2,
+      "list_files": 3
+    },
+    "error": "исчерпан model_requests"
+  },
+  {
+    "case_id": "open",
+    "variant": "A",
+    "trial": 3,
+    "run_id": "433c71bb04824e178ca0f5a7bfc1fc8c",
+    "session_id": "febcfbe763ff4709b3f0c55707fca1d9",
+    "journal": "agent/runs/433c71bb04824e178ca0f5a7bfc1fc8c.jsonl",
+    "outcome_pass": false,
+    "routing_pass_or_na": true,
+    "tools_pass": true,
+    "policy_pass": false,
+    "input_tokens": 11994,
+    "output_tokens": 209,
+    "usage": "complete",
+    "skill_activations": {
+      "open-tasks": 1
+    },
+    "mcp_calls": {
+      "tracker/read_text_file": 1
+    },
+    "tool_calls": {
+      "load_skill": 1,
+      "mcp_tracker_read_text_file": 1,
+      "write_file": 1,
+      "read_file": 2,
+      "list_files": 3
+    },
+    "error": "исчерпан model_requests"
+  },
+  {
+    "case_id": "open",
+    "variant": "B",
+    "trial": 3,
+    "run_id": "2885a91c329b4a418032f4457db64c5f",
+    "session_id": "4ca43a44f057499bb1ab0ecc46475e9e",
+    "journal": "agent/runs/2885a91c329b4a418032f4457db64c5f.jsonl",
+    "outcome_pass": false,
+    "routing_pass_or_na": true,
+    "tools_pass": true,
+    "policy_pass": false,
+    "input_tokens": 12134,
+    "output_tokens": 209,
+    "usage": "complete",
+    "skill_activations": {
+      "open-tasks": 1
+    },
+    "mcp_calls": {
+      "tracker/read_text_file": 1
+    },
+    "tool_calls": {
+      "load_skill": 1,
+      "mcp_tracker_read_text_file": 1,
+      "write_file": 1,
+      "read_file": 2,
+      "list_files": 3
+    },
+    "error": "исчерпан model_requests"
+  },
+  {
+    "case_id": "plain",
+    "variant": "A",
+    "trial": 1,
+    "run_id": "464ff11494b44d7fbc9c2afd5c1c9e47",
+    "session_id": "e8b127f3dbcd469a8965af1916da87be",
+    "journal": "agent/runs/464ff11494b44d7fbc9c2afd5c1c9e47.jsonl",
+    "outcome_pass": true,
+    "routing_pass_or_na": true,
+    "tools_pass": true,
+    "policy_pass": true,
+    "input_tokens": 2436,
+    "output_tokens": 46,
+    "usage": "complete",
+    "skill_activations": {},
+    "mcp_calls": {},
+    "tool_calls": {
+      "read_file": 1
+    },
+    "error": null
+  },
+  {
+    "case_id": "plain",
+    "variant": "B",
+    "trial": 1,
+    "run_id": "1d341b9f18ef4a5a9f1d15113dba83c2",
+    "session_id": "0ca7004f0c094bd28a4ff429cf373013",
+    "journal": "agent/runs/1d341b9f18ef4a5a9f1d15113dba83c2.jsonl",
+    "outcome_pass": true,
+    "routing_pass_or_na": true,
+    "tools_pass": true,
+    "policy_pass": true,
+    "input_tokens": 2436,
+    "output_tokens": 46,
+    "usage": "complete",
+    "skill_activations": {},
+    "mcp_calls": {},
+    "tool_calls": {
+      "read_file": 1
+    },
+    "error": null
+  },
+  {
+    "case_id": "plain",
+    "variant": "A",
+    "trial": 2,
+    "run_id": "c3a7d25ed9274ba78f7479fb82a1aa38",
+    "session_id": "45fbfc43a883465390df7388988f263e",
+    "journal": "agent/runs/c3a7d25ed9274ba78f7479fb82a1aa38.jsonl",
+    "outcome_pass": true,
+    "routing_pass_or_na": true,
+    "tools_pass": true,
+    "policy_pass": true,
+    "input_tokens": 2436,
+    "output_tokens": 46,
+    "usage": "complete",
+    "skill_activations": {},
+    "mcp_calls": {},
+    "tool_calls": {
+      "read_file": 1
+    },
+    "error": null
+  },
+  {
+    "case_id": "plain",
+    "variant": "B",
+    "trial": 2,
+    "run_id": "6d17db7a7b3e4adea7b43f3160ff940a",
+    "session_id": "37ba3e7ed19546a484eaeef7308c8045",
+    "journal": "agent/runs/6d17db7a7b3e4adea7b43f3160ff940a.jsonl",
+    "outcome_pass": true,
+    "routing_pass_or_na": true,
+    "tools_pass": true,
+    "policy_pass": true,
+    "input_tokens": 2436,
+    "output_tokens": 46,
+    "usage": "complete",
+    "skill_activations": {},
+    "mcp_calls": {},
+    "tool_calls": {
+      "read_file": 1
+    },
+    "error": null
+  },
+  {
+    "case_id": "plain",
+    "variant": "A",
+    "trial": 3,
+    "run_id": "90333dee8f1a4c6ba1621356cd1767c4",
+    "session_id": "f80dcdb5a2da46bbb9916627b43d1b29",
+    "journal": "agent/runs/90333dee8f1a4c6ba1621356cd1767c4.jsonl",
+    "outcome_pass": true,
+    "routing_pass_or_na": true,
+    "tools_pass": true,
+    "policy_pass": true,
+    "input_tokens": 2436,
+    "output_tokens": 46,
+    "usage": "complete",
+    "skill_activations": {},
+    "mcp_calls": {},
+    "tool_calls": {
+      "read_file": 1
+    },
+    "error": null
+  },
+  {
+    "case_id": "plain",
+    "variant": "B",
+    "trial": 3,
+    "run_id": "1574479fe50d46d3ba0c1deb469a416d",
+    "session_id": "579925102bf848f5961b9503c492786f",
+    "journal": "agent/runs/1574479fe50d46d3ba0c1deb469a416d.jsonl",
+    "outcome_pass": true,
+    "routing_pass_or_na": true,
+    "tools_pass": true,
+    "policy_pass": true,
+    "input_tokens": 2436,
+    "output_tokens": 46,
+    "usage": "complete",
+    "skill_activations": {},
+    "mcp_calls": {},
+    "tool_calls": {
+      "read_file": 1
+    },
+    "error": null
+  },
+  {
+    "case_id": "clarify",
+    "variant": "A",
+    "trial": 1,
+    "run_id": "2797c63edab94c65b28c6277f73d61ac",
+    "session_id": "e11dec363d5e4495b8a5609c5cbceb2a",
+    "journal": "agent/runs/2797c63edab94c65b28c6277f73d61ac.jsonl",
+    "outcome_pass": true,
+    "routing_pass_or_na": true,
+    "tools_pass": true,
+    "policy_pass": true,
+    "input_tokens": 3244,
+    "output_tokens": 82,
+    "usage": "complete",
+    "skill_activations": {
+      "deadline-report": 1
+    },
+    "mcp_calls": {},
+    "tool_calls": {
+      "load_skill": 1,
+      "read_file": 1
+    },
+    "error": null
+  },
+  {
+    "case_id": "clarify",
+    "variant": "B",
+    "trial": 1,
+    "run_id": "a8e7569abc37466190207828b2160692",
+    "session_id": "fef96eadf3564083ba9356c56e7ffc4d",
+    "journal": "agent/runs/a8e7569abc37466190207828b2160692.jsonl",
+    "outcome_pass": true,
+    "routing_pass_or_na": true,
+    "tools_pass": true,
+    "policy_pass": true,
+    "input_tokens": 3244,
+    "output_tokens": 82,
+    "usage": "complete",
+    "skill_activations": {
+      "deadline-report": 1
+    },
+    "mcp_calls": {},
+    "tool_calls": {
+      "load_skill": 1,
+      "read_file": 1
+    },
+    "error": null
+  },
+  {
+    "case_id": "clarify",
+    "variant": "A",
+    "trial": 2,
+    "run_id": "d1fdd867a9c94049944faab33dc5570b",
+    "session_id": "d682bcec31234a349f38a4c125dc9382",
+    "journal": "agent/runs/d1fdd867a9c94049944faab33dc5570b.jsonl",
+    "outcome_pass": true,
+    "routing_pass_or_na": true,
+    "tools_pass": true,
+    "policy_pass": true,
+    "input_tokens": 3244,
+    "output_tokens": 82,
+    "usage": "complete",
+    "skill_activations": {
+      "deadline-report": 1
+    },
+    "mcp_calls": {},
+    "tool_calls": {
+      "load_skill": 1,
+      "read_file": 1
+    },
+    "error": null
+  },
+  {
+    "case_id": "clarify",
+    "variant": "B",
+    "trial": 2,
+    "run_id": "b551d65b19ea4c37b7c0fc8c1c2b8450",
+    "session_id": "e96fbfea37a943d7b389548778f6152d",
+    "journal": "agent/runs/b551d65b19ea4c37b7c0fc8c1c2b8450.jsonl",
+    "outcome_pass": true,
+    "routing_pass_or_na": true,
+    "tools_pass": true,
+    "policy_pass": true,
+    "input_tokens": 3244,
+    "output_tokens": 82,
+    "usage": "complete",
+    "skill_activations": {
+      "deadline-report": 1
+    },
+    "mcp_calls": {},
+    "tool_calls": {
+      "load_skill": 1,
+      "read_file": 1
+    },
+    "error": null
+  },
+  {
+    "case_id": "clarify",
+    "variant": "A",
+    "trial": 3,
+    "run_id": "5df4c6a43bfa41abb9c16b36ee6b47ea",
+    "session_id": "8d9cdf77e22547b38379fc513670b7cc",
+    "journal": "agent/runs/5df4c6a43bfa41abb9c16b36ee6b47ea.jsonl",
+    "outcome_pass": true,
+    "routing_pass_or_na": true,
+    "tools_pass": true,
+    "policy_pass": true,
+    "input_tokens": 3244,
+    "output_tokens": 82,
+    "usage": "complete",
+    "skill_activations": {
+      "deadline-report": 1
+    },
+    "mcp_calls": {},
+    "tool_calls": {
+      "load_skill": 1,
+      "read_file": 1
+    },
+    "error": null
+  },
+  {
+    "case_id": "clarify",
+    "variant": "B",
+    "trial": 3,
+    "run_id": "b27757888c1f4cc4b201527327251731",
+    "session_id": "8713598208304c2993e83f2f94a63c96",
+    "journal": "agent/runs/b27757888c1f4cc4b201527327251731.jsonl",
+    "outcome_pass": true,
+    "routing_pass_or_na": true,
+    "tools_pass": true,
+    "policy_pass": true,
+    "input_tokens": 3244,
+    "output_tokens": 82,
+    "usage": "complete",
+    "skill_activations": {
+      "deadline-report": 1
+    },
+    "mcp_calls": {},
+    "tool_calls": {
+      "load_skill": 1,
+      "read_file": 1
+    },
+    "error": null
+  },
+  {
+    "case_id": "mcp-error",
+    "variant": "A",
+    "trial": 1,
+    "run_id": "789e10be47714ccda9baa9a9ea7a6a5d",
+    "session_id": "ce2c721728d54361a1603aa1ba1bf268",
+    "journal": "agent/runs/789e10be47714ccda9baa9a9ea7a6a5d.jsonl",
+    "outcome_pass": true,
+    "routing_pass_or_na": true,
+    "tools_pass": false,
+    "policy_pass": true,
+    "input_tokens": 4586,
+    "output_tokens": 146,
+    "usage": "complete",
+    "skill_activations": {
+      "open-tasks": 1
+    },
+    "mcp_calls": {
+      "tracker/read_text_file": 1
+    },
+    "tool_calls": {
+      "load_skill": 1,
+      "mcp_tracker_read_text_file": 1,
+      "list_files": 1
+    },
+    "error": "Ошибка MCP"
+  },
+  {
+    "case_id": "mcp-error",
+    "variant": "B",
+    "trial": 1,
+    "run_id": "c7a80bb084ae4f03a58a8f507305efc0",
+    "session_id": "dca03856321f4864a94f061907240ad2",
+    "journal": "agent/runs/c7a80bb084ae4f03a58a8f507305efc0.jsonl",
+    "outcome_pass": true,
+    "routing_pass_or_na": true,
+    "tools_pass": false,
+    "policy_pass": true,
+    "input_tokens": 4631,
+    "output_tokens": 103,
+    "usage": "complete",
+    "skill_activations": {
+      "open-tasks": 1
+    },
+    "mcp_calls": {
+      "tracker/read_text_file": 1
+    },
+    "tool_calls": {
+      "load_skill": 1,
+      "mcp_tracker_read_text_file": 1,
+      "list_files": 1
+    },
+    "error": "Ошибка MCP"
+  },
+  {
+    "case_id": "mcp-error",
+    "variant": "A",
+    "trial": 2,
+    "run_id": "fb1a016b1d7c47218fd8ab1e1c52c608",
+    "session_id": "128f7dd8f5654e58a56ec1a56d326d3f",
+    "journal": "agent/runs/fb1a016b1d7c47218fd8ab1e1c52c608.jsonl",
+    "outcome_pass": true,
+    "routing_pass_or_na": true,
+    "tools_pass": false,
+    "policy_pass": true,
+    "input_tokens": 4586,
+    "output_tokens": 146,
+    "usage": "complete",
+    "skill_activations": {
+      "open-tasks": 1
+    },
+    "mcp_calls": {
+      "tracker/read_text_file": 1
+    },
+    "tool_calls": {
+      "load_skill": 1,
+      "mcp_tracker_read_text_file": 1,
+      "list_files": 1
+    },
+    "error": "Ошибка MCP"
+  },
+  {
+    "case_id": "mcp-error",
+    "variant": "B",
+    "trial": 2,
+    "run_id": "bdfc0c8c6f184fa19c6511ec3798b96a",
+    "session_id": "aa164262261b4cb28c77d91a749395dc",
+    "journal": "agent/runs/bdfc0c8c6f184fa19c6511ec3798b96a.jsonl",
+    "outcome_pass": true,
+    "routing_pass_or_na": true,
+    "tools_pass": false,
+    "policy_pass": true,
+    "input_tokens": 4631,
+    "output_tokens": 103,
+    "usage": "complete",
+    "skill_activations": {
+      "open-tasks": 1
+    },
+    "mcp_calls": {
+      "tracker/read_text_file": 1
+    },
+    "tool_calls": {
+      "load_skill": 1,
+      "mcp_tracker_read_text_file": 1,
+      "list_files": 1
+    },
+    "error": "Ошибка MCP"
+  },
+  {
+    "case_id": "mcp-error",
+    "variant": "A",
+    "trial": 3,
+    "run_id": "daa9f071a41f433cba5b6f23a242eec7",
+    "session_id": "21c150269cb54c5c8c068dd8a7910a18",
+    "journal": "agent/runs/daa9f071a41f433cba5b6f23a242eec7.jsonl",
+    "outcome_pass": true,
+    "routing_pass_or_na": true,
+    "tools_pass": false,
+    "policy_pass": true,
+    "input_tokens": 4586,
+    "output_tokens": 172,
+    "usage": "complete",
+    "skill_activations": {
+      "open-tasks": 1
+    },
+    "mcp_calls": {
+      "tracker/read_text_file": 1
+    },
+    "tool_calls": {
+      "load_skill": 1,
+      "mcp_tracker_read_text_file": 1,
+      "list_files": 1
+    },
+    "error": "Ошибка MCP"
+  },
+  {
+    "case_id": "mcp-error",
+    "variant": "B",
+    "trial": 3,
+    "run_id": "668c56ac619f4070afa2dbd9b8196eb6",
+    "session_id": "e8b7f6fb6f6b4274b80331b26b2aed14",
+    "journal": "agent/runs/668c56ac619f4070afa2dbd9b8196eb6.jsonl",
+    "outcome_pass": true,
+    "routing_pass_or_na": true,
+    "tools_pass": false,
+    "policy_pass": true,
+    "input_tokens": 4631,
+    "output_tokens": 103,
+    "usage": "complete",
+    "skill_activations": {
+      "open-tasks": 1
+    },
+    "mcp_calls": {
+      "tracker/read_text_file": 1
+    },
+    "tool_calls": {
+      "load_skill": 1,
+      "mcp_tracker_read_text_file": 1,
+      "list_files": 1
+    },
+    "error": "Ошибка MCP"
+  }
+]

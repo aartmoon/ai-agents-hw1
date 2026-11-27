@@ -1,0 +1,89 @@
+{
+  "session": {
+    "model_requests": 12,
+    "input_tokens": 15080,
+    "input_tokens_coverage": "12/12",
+    "output_tokens": 377,
+    "output_tokens_coverage": "12/12",
+    "usage": "complete",
+    "skills": {
+      "open-tasks": 1
+    },
+    "unique_skills": 1,
+    "tools": {
+      "load_skill": 1,
+      "mcp_tracker_read_text_file": 2,
+      "write_file": 3,
+      "read_file": 1
+    },
+    "unique_tools": 4,
+    "mcp": {
+      "tracker/read_text_file": 2
+    },
+    "unique_mcp": 1
+  },
+  "runs": {
+    "4034b32231e942d686a250df14a47ca6": {
+      "model_requests": 5,
+      "input_tokens": 7141,
+      "input_tokens_coverage": "5/5",
+      "output_tokens": 169,
+      "output_tokens_coverage": "5/5",
+      "usage": "complete",
+      "skills": {
+        "open-tasks": 1
+      },
+      "unique_skills": 1,
+      "tools": {
+        "load_skill": 1,
+        "mcp_tracker_read_text_file": 1,
+        "write_file": 1,
+        "read_file": 1
+      },
+      "unique_tools": 4,
+      "mcp": {
+        "tracker/read_text_file": 1
+      },
+      "unique_mcp": 1
+    },
+    "e7ba22485e5649e49b221467f8e5a243": {
+      "model_requests": 3,
+      "input_tokens": 3119,
+      "input_tokens_coverage": "3/3",
+      "output_tokens": 102,
+      "output_tokens_coverage": "3/3",
+      "usage": "complete",
+      "skills": {},
+      "unique_skills": 0,
+      "tools": {
+        "mcp_tracker_read_text_file": 1
+      },
+      "unique_tools": 1,
+      "mcp": {
+        "tracker/read_text_file": 1
+      },
+      "unique_mcp": 1
+    },
+    "2b31a7d012a04011b5004b1e716aeed8": {
+      "model_requests": 4,
+      "input_tokens": 4820,
+      "input_tokens_coverage": "4/4",
+      "output_tokens": 106,
+      "output_tokens_coverage": "4/4",
+      "usage": "complete",
+      "skills": {},
+      "unique_skills": 0,
+      "tools": {
+        "write_file": 2
+      },
+      "unique_tools": 1,
+      "mcp": {},
+      "unique_mcp": 0
+    }
+  },
+  "findings": [],
+  "doctor_usage": {
+    "model_requests": 0
+  },
+  "limitations": []
+}

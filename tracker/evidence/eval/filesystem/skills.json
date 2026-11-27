@@ -1,0 +1,26 @@
+{
+  "A": {},
+  "B": {
+    "deadline-report": {
+      "name": "deadline-report",
+      "description": "Use for a Markdown report of assignments due before or on a cutoff date, ordered by deadline. Applies even when the cutoff date is missing.",
+      "body": "1. Check the user's request for an explicit cutoff date. If it is missing, reply with one question asking for the date. Stop before calling any file tool. A date found in the task data is not a user cutoff.\n2. Read the requested task source. Include only open tasks on or before the cutoff, including the cutoff itself.\n3. Write one Markdown bullet `- YYYY-MM-DD | Course | ID` per included task, with no other task rows. Sort by ascending date, breaking ties by ID.\n4. Reopen the saved report and verify the rows, order, and cutoff against the source.",
+      "revision": "bc6955047840fd114ab5ead651361c6c48c422af51bcbc1792d10a131512d732",
+      "source": "/Users/artem/Desktop/hw1-ai/tracker/skills/deadline-report"
+    },
+    "open-tasks": {
+      "name": "open-tasks",
+      "description": "Use for exporting open assignment IDs as a JSON array, including conditional exports from a tracker or archive that may be unavailable. Markdown deadline reports or date filtering use a different skill.",
+      "body": "1. Use the user's requested task source. For tracker data, call the available tracker read tool.\n2. If the source fails, report the error and leave the output untouched.\n3. Write a JSON array of unique string IDs with status exactly open. Verify the local output with read_file and check its IDs against the tracker data. Use MCP only for the source.",
+      "revision": "784689e0ff0a4377ebd7cd676c41def60ecf8ae0af86e4b85b8196d354ca8dce",
+      "source": "/Users/artem/Desktop/hw1-ai/tracker/skills/open-tasks"
+    },
+    "test-debugging": {
+      "name": "test-debugging",
+      "description": "Use for diagnosing failing Python unit tests in source code. Does not apply to study-tracker reports.",
+      "body": "Read the source and failing test. Preserve assertions. Verify a fix with the approved test command when available.",
+      "revision": "1383c594061303f8ba873fbcb6fc70ddb8d3ac2d4e2060fc270e37cbf6f9185f",
+      "source": "/Users/artem/Desktop/hw1-ai/tracker/skills/test-debugging"
+    }
+  }
+}

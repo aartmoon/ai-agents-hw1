@@ -1,0 +1,113 @@
+{
+  "session": {
+    "model_requests": 16,
+    "input_tokens": 23874,
+    "input_tokens_coverage": "16/16",
+    "output_tokens": 595,
+    "output_tokens_coverage": "16/16",
+    "usage": "complete",
+    "skills": {
+      "open-tasks": 2
+    },
+    "unique_skills": 1,
+    "tools": {
+      "load_skill": 2,
+      "mcp_tracker_read_text_file": 5,
+      "write_file": 2,
+      "list_files": 1,
+      "read_file": 2
+    },
+    "unique_tools": 5,
+    "mcp": {
+      "tracker/read_text_file": 5
+    },
+    "unique_mcp": 1
+  },
+  "runs": {
+    "b52350aff0e9480c8d4d97f3536a5510": {
+      "model_requests": 9,
+      "input_tokens": 14885,
+      "input_tokens_coverage": "9/9",
+      "output_tokens": 349,
+      "output_tokens_coverage": "9/9",
+      "usage": "complete",
+      "skills": {
+        "open-tasks": 1
+      },
+      "unique_skills": 1,
+      "tools": {
+        "load_skill": 1,
+        "mcp_tracker_read_text_file": 3,
+        "write_file": 1,
+        "list_files": 1,
+        "read_file": 2
+      },
+      "unique_tools": 5,
+      "mcp": {
+        "tracker/read_text_file": 3
+      },
+      "unique_mcp": 1
+    },
+    "9a92c2bced9e4299b47615e4266d149c": {
+      "model_requests": 3,
+      "input_tokens": 3151,
+      "input_tokens_coverage": "3/3",
+      "output_tokens": 129,
+      "output_tokens_coverage": "3/3",
+      "usage": "complete",
+      "skills": {},
+      "unique_skills": 0,
+      "tools": {
+        "mcp_tracker_read_text_file": 1
+      },
+      "unique_tools": 1,
+      "mcp": {
+        "tracker/read_text_file": 1
+      },
+      "unique_mcp": 1
+    },
+    "a2f6e41b5a03453f9c0f3a460dd51bf6": {
+      "model_requests": 4,
+      "input_tokens": 5838,
+      "input_tokens_coverage": "4/4",
+      "output_tokens": 117,
+      "output_tokens_coverage": "4/4",
+      "usage": "complete",
+      "skills": {
+        "open-tasks": 1
+      },
+      "unique_skills": 1,
+      "tools": {
+        "load_skill": 1,
+        "mcp_tracker_read_text_file": 1,
+        "write_file": 1
+      },
+      "unique_tools": 3,
+      "mcp": {
+        "tracker/read_text_file": 1
+      },
+      "unique_mcp": 1
+    }
+  },
+  "findings": [
+    {
+      "kind": "repeated_error",
+      "run_id": "b52350aff0e9480c8d4d97f3536a5510",
+      "event_ids": [
+        "d92ba2960b8b4635ba203b1de1546aa1",
+        "6b30deeed63f42c09f6069db17311f90"
+      ],
+      "count": 2,
+      "tool": "mcp_tracker_read_text_file",
+      "arguments": {
+        "path": "open.json"
+      },
+      "interpretation": "Одинаковый вызов несколько раз дал одну ошибку.",
+      "suggestion": "После первой ошибки проверьте параметры или источник и измените следующий шаг."
+    }
+  ],
+  "doctor_usage": {
+    "model_requests": 0
+  },
+  "limitations": []
+}

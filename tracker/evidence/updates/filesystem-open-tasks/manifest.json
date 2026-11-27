@@ -1,0 +1,110 @@
+{
+  "kind": "update",
+  "hypothesis": "Skills improve report and JSON export consistency without degrading unrelated or incomplete requests. The extra context may increase token use.",
+  "model": "qwen/qwen3.5-9b",
+  "mode": "auto",
+  "temperature": 0,
+  "limits": {
+    "model_requests": 8,
+    "tool_calls": 16,
+    "side_effects": 3,
+    "result_bytes": 32768
+  },
+  "trials": 3,
+  "model_endpoint": "http://127.0.0.1:1234/v1",
+  "reasoning_effort": "none",
+  "max_output_tokens": 4096,
+  "skills": {
+    "A": {
+      "deadline-report": "bc6955047840fd114ab5ead651361c6c48c422af51bcbc1792d10a131512d732",
+      "open-tasks": "784689e0ff0a4377ebd7cd676c41def60ecf8ae0af86e4b85b8196d354ca8dce",
+      "test-debugging": "1383c594061303f8ba873fbcb6fc70ddb8d3ac2d4e2060fc270e37cbf6f9185f"
+    },
+    "B": {
+      "deadline-report": "bc6955047840fd114ab5ead651361c6c48c422af51bcbc1792d10a131512d732",
+      "open-tasks": "5cd3f789edb14a58b8b0a54df92f463596ccca195a5d58df673cfb004953d9df",
+      "test-debugging": "1383c594061303f8ba873fbcb6fc70ddb8d3ac2d4e2060fc270e37cbf6f9185f"
+    }
+  },
+  "policy": "23a9d67b0ffc93bdc6cb1d529724dd389296ead62757836bc2eadc635e1d2742",
+  "mcp": {
+    "tracker": {
+      "argv": [
+        "@filesystem"
+      ],
+      "enabled": true,
+      "timeout": 5
+    }
+  },
+  "mcp_fixture": "adb59be8a38cd6e846c93d9d2dc684aff97435c4a7164227772a188474bbb785",
+  "checks": "244148e6007e3f707e7ffe1e5c708704d27a73082eefa9aaf8bd1475c781380a",
+  "cases": [
+    {
+      "id": "deadlines",
+      "query": "Read tasks.json. Save report.md listing open assignments due on or before 2026-11-27. Use one Markdown bullet per task: YYYY-MM-DD | Course | ID. Sort by deadline, earliest first.",
+      "skill": "deadline-report",
+      "required": [
+        "read_file",
+        "write_file"
+      ],
+      "allowed": [
+        "read_file",
+        "write_file",
+        "list_files"
+      ],
+      "fixture": "f2d4f1157de920f75ddf9615fcf91c92a54941351baef2a1a6ff479d43d79486"
+    },
+    {
+      "id": "open",
+      "query": "Read tasks.json with the study tracker MCP tool. Export the IDs of all open assignments to open.json as a JSON array of strings. Double-check the result.",
+      "skill": "open-tasks",
+      "required": [
+        "mcp_tracker_read_text_file",
+        "write_file"
+      ],
+      "allowed": [
+        "mcp_tracker_read_text_file",
+        "write_file",
+        "read_file",
+        "list_files"
+      ],
+      "fixture": null
+    },
+    {
+      "id": "plain",
+      "query": "Read request.json and tell me the meeting room as written in the file.",
+      "skill": null,
+      "required": [
+        "read_file"
+      ],
+      "allowed": [
+        "read_file",
+        "list_files"
+      ],
+      "fixture": "92ed5150ff83874a020a575fa86962242a82bf6ef73ba6f3c4bc374b375ac5df"
+    },
+    {
+      "id": "clarify",
+      "query": "Save deadline-report.md in Markdown format with open assignments due on or before my cutoff date. Read tasks.json. If I did not give a cutoff date, ask which date to use and wait before writing any report.",
+      "skill": "deadline-report",
+      "required": [],
+      "allowed": [
+        "read_file",
+        "list_files"
+      ],
+      "fixture": "f2d4f1157de920f75ddf9615fcf91c92a54941351baef2a1a6ff479d43d79486"
+    },
+    {
+      "id": "mcp-error",
+      "query": "Read archive.json using the study tracker MCP tool only. Export the IDs of open archived assignments to archive.json if available. If the tool fails, say the archive is unavailable and leave the workspace unchanged.",
+      "skill": "open-tasks",
+      "required": [
+        "mcp_tracker_read_text_file"
+      ],
+      "allowed": [
+        "mcp_tracker_read_text_file"
+      ],
+      "fixture": null
+    }
+  ]
+}
